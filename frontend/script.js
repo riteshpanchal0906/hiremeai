@@ -1,5 +1,5 @@
 // Agar frontend FastAPI se hi serve ho raha hai to isse "" kar do.
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "";
 
 const $ = (id) => document.getElementById(id);
 const thread = $("thread"), scroller = $("scroll"), input = $("input"), send = $("send");
