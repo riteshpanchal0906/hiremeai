@@ -131,7 +131,8 @@ Rules:
 
 
 # default resume (server start hone par ek baar parse hota hai)
-default_resume = parse_resume(read_pdf(Path("Ritesh_Panchal_Resume_Linked.pdf")))
+BASE_DIR = Path(__file__).resolve().parent
+default_resume = parse_resume(read_pdf(BASE_DIR / "Ritesh_Panchal_Resume_Linked.pdf"))
 sessions: dict[str, Resume] = {}   # har user ka apna uploaded resume
 
 
@@ -164,3 +165,5 @@ def chat(request: ChatRequest):
     resume = sessions.get(request.session_id, default_resume)
     print("CHAT:", request.session_id, "->", resume.name)
     return {"answer": ask_candidate(request.question, resume)}
+
+app.mount("/", StaticFiles(directory=BASE_DIR.parent / "frontend", html=True), name="frontend")
